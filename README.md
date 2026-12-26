@@ -21,6 +21,16 @@ shared script library now live in one extension:
 | **Trade Subscription Explorer** | Auto-update station trade subscriptions in a sector or galaxy-wide. |
 | *Script Library* | Shared aiscript library the features build on (folded in — no separate dependency). |
 
+## Install
+
+1. Download this repository: **Code → Download ZIP**, then unpack it.
+2. Copy the **`x4_rebirthed_explorer_suite/`** folder into your X4 `extensions/` directory:
+   - Steam: `…/steamapps/common/X4 Foundations/extensions/x4_rebirthed_explorer_suite/`
+3. Enable it in-game under **Extensions**. Requires **X4 v9.00** (`<dependency version="900"/>`).
+
+The extension folder is loose (no `.cat`/`.dat`) and loads as-is — X4 reads `content.xml`
+directly from the folder.
+
 ## Why a merge?
 
 The six originals each shipped their own `<diff>` patches against the **same vanilla order
@@ -29,16 +39,6 @@ X4 diff patches fail soft, so the last-loaded copy of each file won, dropping th
 This suite reconciles every patch into **one unified diff per vanilla order**, fixing that
 latent conflict, and updates a vanilla-selector that **changed in v9** (the 2023 `order.assist`
 selector no longer matched, which would have silently disabled three features).
-
-## Install
-
-1. Download this repository (or a release).
-2. Copy the **`x4_rebirthed_explorer_suite/`** folder into your X4 `extensions/` directory:
-   - Steam: `…/steamapps/common/X4 Foundations/extensions/x4_rebirthed_explorer_suite/`
-3. Enable it in-game under **Extensions**. Requires **X4 v9.00** (`<dependency version="900"/>`).
-
-The extension folder is loose (no `.cat`/`.dat`) and loads as-is — X4 reads `content.xml`
-directly from the folder.
 
 ## Build from source
 
@@ -53,9 +53,7 @@ redistributed here — get them from their source) plus Python 3.13:
 python scripts/build_merged_mod.py   # regenerates x4_rebirthed_explorer_suite/
 ```
 
-Packing to a `.cat`/`.dat` for distribution is done with
-[x4cat](https://github.com/sebastianmaute) (`x4cat pack`); the loose folder above is enough to
-play.
+You don't need to pack the extension into a `.cat`/`.dat`: the loose folder is enough to play.
 
 ## License
 
